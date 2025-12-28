@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Tecnológicos SV - Gestión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <aside>
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-cube"></i></div>
+            <div class="brand-text">
+                <span id="company-name-display">Servicios</span>
+                <span>Tecnológicos SV</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <a onclick="router('dashboard')" id="nav-dashboard" class="active">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a onclick="router('calendar')" id="nav-calendar">
+                <i class="far fa-calendar-alt"></i> Calendario
+            </a>
+            <a onclick="router('settings')" id="nav-settings">
+                <i class="fas fa-cog"></i> Configuración
+            </a>
+        </div>
+
+        <div class="team-section">
+            <div class="section-title">EQUIPO</div>
+            <div class="add-collab-wrapper">
+                <input type="text" id="newCollabInput" placeholder="Nuevo integrante...">
+                <button onclick="handleAddCollaborator()"><i class="fas fa-plus"></i></button>
+            </div>
+            <ul class="collab-list" id="collabListUI"></ul>
+            <div id="no-collab-msg" style="font-size: 0.75rem; color: #64748b; font-style: italic; margin-top: 5px;">
+                Sin colaboradores
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+            <div class="user-info">
+                <strong>Christian Alfaro</strong>
+                <small>Gerente de Proyecto</small>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        
+        <section id="view-dashboard" class="animate-fade-in">
+            <header class="top-header">
+                <div>
+                    <h1>Visión General</h1>
+                    <p class="subtitle">Panel de control operativo.</p>
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="openModal('modal-project')">
+                    <i class="fas fa-plus"></i> Nuevo Proyecto
+                </button>
+            </header>
+
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <div class="icon-box blue"><i class="fas fa-folder-open"></i></div>
+                    <div>
+                        <span class="kpi-val" id="kpi-total">0</span>
+                        <span class="kpi-lbl">Proyectos Activos</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="icon-box green"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <span class="kpi-val" id="kpi-compliance">0%</span>
+                        <span class="kpi-lbl">Cumplimiento Global</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="icon-box red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div>
+                        <span class="kpi-val" id="kpi-delayed">0</span>
+                        <span class="kpi-lbl">Tareas Atrasadas</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="section-heading">Mis Proyectos</h3>
+            
+            <div id="empty-state" class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>No hay proyectos activos</h3>
+                <p>Comienza creando un nuevo plan de trabajo para tu equipo.</p>
+                <button class="btn btn-outline" onclick="openModal('modal-project')">Crear Primer Proyecto</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid" style="display: none;"></div>
+        </section>
+
+        <section id="view-calendar" style="display: none;" class="animate-fade-in">
+            <header class="top-header">
+                <div>
+                    <h1>Calendario de Actividades</h1>
+                    <p class="subtitle">Gestiona tareas de proyectos y eventos personales.</p>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn btn-outline" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="calendar-month-year" style="margin:0; font-size:1.2rem; min-width: 150px; text-align:center;"></h2>
+                    <button class="btn btn-outline" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </header>
+
+            <div class="calendar-container">
+                <div class="calendar-days-header">
+                    <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    </div>
+            </div>
+            
+            <div class="calendar-legend">
+                <span><div class="dot meeting"></div> Reunión</span>
+                <span><div class="dot personal"></div> Personal</span>
+                <span><div class="dot project"></div> Proyecto</span>
+                <span style="color:#ccc">|</span>
+                <span><div class="dot delayed"></div> Atrasado</span>
+                <span><div class="dot complete"></div> Completo</span>
+            </div>
+        </section>
+
+        <section id="view-settings" style="display: none;" class="animate-fade-in">
+            <header class="top-header">
+                <div>
+                    <h1>Configuración</h1>
+                    <p class="subtitle">Ajustes del sistema y base de datos.</p>
+                </div>
+            </header>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3><i class="fas fa-building"></i> General</h3>
+                    <div class="form-group">
+                        <label>Nombre de la Empresa</label>
+                        <input type="text" id="setting-company-name" placeholder="Servicios Tecnológicos SV">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Guardar Nombre</button>
+                </div>
+
+                <div class="settings-card db-zone">
+                    <h3><i class="fas fa-database"></i> Base de Datos</h3>
+                    <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">Guarda una copia de seguridad de todos tus proyectos y eventos en un archivo, o restaura datos previos.</p>
+                    
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-outline" onclick="exportDatabase()">
+                            <i class="fas fa-download"></i> Descargar Backup
+                        </button>
+                        
+                        <div style="position:relative; overflow:hidden; display:inline-block;">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-upload"></i> Restaurar Backup
+                            </button>
+                            <input type="file" id="import-file" onchange="importDatabase(this)" style="position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card danger-zone">
+                    <h3 style="color:#ef4444;"><i class="fas fa-exclamation-triangle"></i> Zona de Peligro</h3>
+                    <p>Estas acciones no se pueden deshacer.</p>
+                    <button class="btn btn-danger-outline full-width" onclick="resetSystem()">
+                        <i class="fas fa-trash-alt"></i> Borrar Todo y Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-detail" style="display: none;" class="animate-fade-in">
+            <header class="top-header detail-header">
+                <button class="btn btn-text" onclick="router('dashboard')">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <div class="actions">
+                    <button class="btn btn-danger-outline" onclick="deleteCurrentProject()">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                    <button class="btn btn-primary" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf"></i> Exportar PDF
+                    </button>
+                </div>
+            </header>
+
+            <div class="paper-sheet" id="pdf-content">
+                <div class="sheet-header">
+                    <div>
+                        <h1 id="detail-title">Nombre Proyecto</h1>
+                        <p id="detail-desc">Descripción...</p>
+                    </div>
+                    <div class="sheet-meta">
+                        <div class="meta-item">
+                            <label>ADMINISTRADOR</label>
+                            <span id="detail-leader">-</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>FECHA LÍMITE</label>
+                            <span id="detail-deadline">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th width="30%">Tarea / Actividad</th>
+                                <th width="15%">Responsable</th>
+                                <th width="12%">Inicio</th>
+                                <th width="12%">Fin</th>
+                                <th width="8%" class="text-center">Días</th>
+                                <th width="15%">Estado</th>
+                                <th width="5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="sheet-footer">Documento generado por Servicios Tecnológicos SV</div>
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn btn-secondary full-width" onclick="addNewTask()">
+                    <i class="fas fa-plus-circle"></i> Agregar Nueva Fila de Tarea
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-project" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Nuevo Proyecto</h3>
+                <button onclick="closeModal('modal-project')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nombre del Proyecto</label>
+                    <input type="text" id="input-p-name" placeholder="Ej: Implementación POS">
+                </div>
+                <div class="form-group">
+                    <label>Descripción Corta</label>
+                    <input type="text" id="input-p-desc" placeholder="Objetivo principal...">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Líder del Proyecto</label>
+                        <select id="input-p-leader">
+                            <option value="">Seleccionar...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Límite</label>
+                        <input type="date" id="input-p-date">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-text" onclick="closeModal('modal-project')">Cancelar</button>
+                <button class="btn btn-primary" onclick="submitNewProject()">Crear Proyecto</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cal-task" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Nueva Actividad</h3>
+                <button onclick="closeModal('modal-cal-task')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="cal-task-name" placeholder="Ej: Reunión cliente, Comprar insumos...">
+                </div>
+                
+                <div class="form-group" style="background: #f9fafb; padding: 10px; border-radius: 6px; border: 1px solid #e5e7eb;">
+                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin:0;">
+                        <input type="checkbox" id="cal-is-project" onchange="toggleProjectFields()" style="width:auto;">
+                        Vincular a un Proyecto existente
+                    </label>
+                </div>
+
+                <div id="project-fields" style="display:none; margin-top:10px;">
+                    <div class="form-group">
+                        <label>Seleccionar Proyecto:</label>
+                        <select id="cal-task-project"></select>
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Responsable</label>
+                            <select id="cal-task-resp"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <select id="cal-task-status">
+                                <option value="pending">Pendiente</option>
+                                <option value="progress">En Curso</option>
+                                <option value="complete">Completo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="personal-fields" style="margin-top:10px;">
+                    <div class="form-group">
+                        <label>Tipo de Evento</label>
+                        <select id="cal-event-type">
+                            <option value="meeting">Reunión</option>
+                            <option value="reminder">Recordatorio / Tarea Personal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Fecha Inicio</label>
+                        <input type="date" id="cal-task-start">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Fin</label>
+                        <input type="date" id="cal-task-end">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-text" onclick="closeModal('modal-cal-task')">Cancelar</button>
+                <button class="btn btn-primary" onclick="submitTaskFromCalendar()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

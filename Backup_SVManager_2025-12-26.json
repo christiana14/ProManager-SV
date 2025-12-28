@@ -1,0 +1,27 @@
+{
+  "companyName": "Servicios Tecnológicos SV",
+  "collaborators": [
+    "Fernanda Rodas",
+    "Julio Pimentel",
+    "Christian Alfaro"
+  ],
+  "projects": [
+    {
+      "id": 1766790169124,
+      "name": "Creación de App KLIQ",
+      "desc": "Sin descripción",
+      "leader": "Christian Alfaro",
+      "deadline": "2026-01-31",
+      "tasks": [
+        {
+          "name": "Creación de esquelto App",
+          "resp": "Christian Alfaro",
+          "start": "2025-12-15",
+          "end": "2025-12-30",
+          "status": "progress"
+        }
+      ]
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProManager SV | Solución Integral de Gestión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --color-primary: #0b1120; /* Azul marino profundo */
+            --color-accent: #2563eb;  /* Azul tecnológico vibrante */
+            --color-text-dark: #1a202c;
+            --color-text-gray: #4a5568;
+            --color-bg-light: #f7fafc;
+            --color-white: #ffffff;
+            --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            --border-light: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: 'Inter', sans-serif; color: var(--color-text-dark); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; transition: all 0.2s ease; }
+        ul { list-style: none; }
+
+        /* --- UTILIDADES --- */
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 6rem 0; }
+        .text-accent { color: var(--color-accent); }
+        
+        /* --- BOTONES --- */
+        .btn { display: inline-flex; align-items: center; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease; border: none; }
+        .btn-primary { background-color: var(--color-accent); color: white; }
+        .btn-primary:hover { background-color: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+        .btn-outline { background-color: white; color: var(--color-text-dark); border: 1px solid var(--border-light); }
+        .btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-bg-light); }
+        .btn-link { color: var(--color-text-gray); font-weight: 500; padding: 0.5rem 1rem; }
+        .btn-link:hover { color: var(--color-accent); }
+
+        /* --- NAVBAR --- */
+        .navbar { background: white; padding: 1rem 0; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border-light); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo img { height: 32px; width: auto; } /* Ajuste fino del logo */
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-menu { display: flex; gap: 0.5rem; }
+
+        /* --- HERO SECTION --- */
+        .hero { padding: 5rem 0; background: white; overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
+        .hero-content h1 { font-size: 3rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -0.02em; color: var(--color-primary); }
+        .hero-content p { font-size: 1.125rem; color: var(--color-text-gray); margin-bottom: 2.5rem; max-width: 480px; }
+        .hero-actions { display: flex; gap: 1rem; }
+        
+        /* Marco de navegador para la imagen principal */
+        .browser-mockup { border-radius: 8px; box-shadow: var(--shadow-soft); overflow: hidden; border: 1px solid var(--border-light); background: white; }
+        .browser-header { background: #edf2f7; padding: 0.75rem; display: flex; gap: 6px; border-bottom: 1px solid var(--border-light); }
+        .browser-dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e0; }
+        .browser-mockup img { width: 100%; display: block; }
+
+        /* --- VALUE PROPS SECTION --- */
+        .value-props { background-color: var(--color-bg-light); }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem auto; }
+        .section-header h2 { font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--color-primary); }
+        .section-header p { font-size: 1.125rem; color: var(--color-text-gray); }
+        .props-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .prop-card { background: white; padding: 2.5rem; border-radius: 8px; border: 1px solid var(--border-light); transition: all 0.2s; }
+        .prop-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-soft); transform: translateY(-2px); }
+        .prop-icon { width: 48px; height: 48px; background: #dbeafe; color: var(--color-accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .prop-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .prop-card p { color: var(--color-text-gray); font-size: 0.95rem; line-height: 1.6; }
+
+        /* --- SPLIT SECTIONS (Alternating Features) --- */
+        .split-section { padding: 6rem 0; border-bottom: 1px solid var(--border-light); }
+        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .split-grid.reverse { direction: rtl; }
+        .split-grid.reverse .split-content { direction: ltr; }
+        .split-content h3 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--color-primary); }
+        .split-content p { font-size: 1.05rem; color: var(--color-text-gray); margin-bottom: 2rem; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; color: var(--color-text-dark); font-weight: 500; }
+        .feature-list i { color: var(--color-accent); margin-top: 4px; }
+        .image-frame { border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-soft); border: 1px solid var(--border-light); }
+        .image-frame img { width: 100%; display: block; }
+
+        /* --- FINAL CTA --- */
+        .final-cta { text-align: center; padding: 8rem 0; background: var(--color-primary); color: white; }
+        .final-cta h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .final-cta p { font-size: 1.25rem; color: #a0aec0; margin-bottom: 3rem; max-width: 600px; margin: 0 auto 3rem auto; }
+        .btn-white-primary { background: white; color: var(--color-accent); padding: 1rem 2rem; font-size: 1rem; }
+        .btn-white-primary:hover { background: #f7fafc; color: #1d4ed8; transform: translateY(-1px); }
+
+        /* --- FOOTER --- */
+        .footer { background: #060911; color: #718096; padding: 4rem 0; font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; margin-bottom: 3rem; }
+        .footer-brand img { height: 28px; opacity: 0.8; margin-bottom: 1rem; }
+        .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .footer-links h4 { color: white; font-weight: 600; margin-bottom: 1rem; }
+        .footer-links ul li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #718096; }
+        .footer-links a:hover { color: var(--color-accent); }
+        .copyright { text-align: center; padding-top: 2rem; border-top: 1px solid #1a202c; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-grid, .split-grid, .props-grid, .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .hero { text-align: center; padding: 4rem 0; }
+            .hero-content p { margin: 0 auto 2.5rem auto; }
+            .hero-actions { justify-content: center; }
+            .hero-image { order: -1; /* Imagen arriba en móvil */ margin-bottom: 2rem; }
+            .split-grid.reverse { direction: ltr; }
+            .nav-menu { display: none; } /* Ocultar menú simple en móvil */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">
+                <img src="image_8.png" alt="ProManager SV Logo">
+            </a>
+            <div class="nav-links">
+                <ul class="nav-menu">
+                    <li><a href="#features" class="btn-link">Características</a></li>
+                    <li><a href="#calendar" class="btn-link">Planificación</a></li>
+                    <li><a href="#security" class="btn-link">Seguridad</a></li>
+                </ul>
+                <a href="login.html" class="btn btn-primary">Acceder a la Plataforma</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Tome el control operativo de su empresa.</h1>
+                <p>ProManager SV es la plataforma integral para centralizar proyectos, optimizar recursos y asegurar el cumplimiento de objetivos estratégicos con claridad total.</p>
+                <div class="hero-actions">
+                    <a href="login.html" class="btn btn-primary">Comenzar Ahora</a>
+                    <a href="#features" class="btn btn-outline">Explorar Funcionalidades</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="browser-mockup">
+                    <div class="browser-header">
+                        <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+                    </div>
+                    <img src="image_1.png" alt="Dashboard Ejecutivo ProManager SV">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="section-padding value-props">
+        <div class="container">
+            <div class="section-header">
+                <h2>Diseñado para la eficiencia empresarial</h2>
+                <p>Transforme datos dispersos en decisiones fundamentadas con herramientas construidas para el rendimiento.</p>
+            </div>
+            <div class="props-grid">
+                <div class="prop-card">
+                    <div class="prop-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Visibilidad en Tiempo Real</h3>
+                    <p>Obtenga una panorámica instantánea del estado de todos los proyectos, KPIs de cumplimiento y detección temprana de retrasos desde un dashboard ejecutivo.</p>
+                </div>
+                <div class="prop-card">
+                    <div class="prop-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>Gestión de Flujos de Trabajo</h3>
+                    <p>Estandarice procesos, asigne responsables claros y de seguimiento granular a cada tarea, desde la concepción hasta la entrega final.</p>
+                </div>
+                <div class="prop-card">
+                    <div class="prop-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Reportes Formales</h3>
+                    <p>Genere documentación profesional en PDF de cronogramas y estados de proyecto, listos para ser presentados a clientes o juntas directivas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calendar" class="split-section">
+        <div class="container split-grid">
+            <div class="split-content">
+                <small class="text-accent" style="font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Planificación Estratégica</small>
+                <h3>Sincronización total de actividades y plazos.</h3>
+                <p>Nuestro calendario interactivo no solo muestra fechas; visualiza la carga de trabajo, hitos críticos y dependencias en una interfaz limpia y moderna.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Visualización clara de hitos y entregas.</li>
+                    <li><i class="fas fa-check"></i> Identificación de conflictos de agenda.</li>
+                    <li><i class="fas fa-check"></i> Código de colores por estado de tarea.</li>
+                </ul>
+            </div>
+            <div class="split-image">
+                <div class="image-frame">
+                    <img src="image_3.png" alt="Calendario de Planificación">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="security" class="split-section">
+        <div class="container split-grid reverse">
+            <div class="split-content">
+                <small class="text-accent" style="font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Seguridad y Control de Datos</small>
+                <h3>Gobierno de datos y continuidad operativa.</h3>
+                <p>Entendemos que la información de sus proyectos es crítica. ProManager SV ofrece herramientas robustas para la gestión del ciclo de vida de sus datos.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-database"></i> Copias de seguridad (Backups) exportables en formato estándar JSON.</li>
+                    <li><i class="fas fa-undo-alt"></i> Restauración del sistema rápida y segura.</li>
+                    <li><i class="fas fa-shield-alt"></i> Entorno de administración protegido.</li>
+                </ul>
+            </div>
+            <div class="split-image">
+                <div class="image-frame">
+                    <img src="image_2.png" alt="Panel de Administración Seguro">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <h2>Centralice. Optimice. Escale.</h2>
+            <p>Únase a las organizaciones que han transformado su gestión operativa con ProManager SV. Su equipo está listo para el siguiente nivel.</p>
+            <a href="login.html" class="btn btn-white-primary btn-lg">Acceder a la Plataforma</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="image_8.png" alt="ProManager SV" style="filter: brightness(0) invert(1); opacity: 0.7;">
+                    <p>Soluciones tecnológicas avanzadas para la gestión empresarial moderna.</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <h4>Producto</h4>
+                        <ul>
+                            <li><a href="#features">Características</a></li>
+                            <li><a href="#calendar">Planificación</a></li>
+                            <li><a href="#">Seguridad</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Empresa</h4>
+                        <ul>
+                            <li><a href="#">Sobre Nosotros</a></li>
+                            <li><a href="#">Contacto</a></li>
+                            <li><a href="#">Carreras</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacidad</a></li>
+                            <li><a href="#">Términos</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Servicios Tecnológicos SV. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
